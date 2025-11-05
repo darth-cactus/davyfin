@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  davyfin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: davyfin:latest
+    container_name: davyfin
+    restart: unless-stopped
+
+    # Network configuration
+    network_mode: host
+    # Alternatively, use bridge mode with port mappings:
+    # ports:
+    #   - "8096:8096"    # HTTP web UI
+    #   - "8920:8920"    # HTTPS web UI (optional)
+    #   - "7359:7359/udp" # Service discovery
+    #   - "1900:1900/udp" # DLNA discovery
+
+    # Volume mappings
+    volumes:
+      # Configuration and database
+      - ./config:/config
+      # Cache directory for images
+      - ./cache:/cache
+      # Media library - UPDATE THESE PATHS TO YOUR ACTUAL MEDIA LOCATIONS
+      - /path/to/your/movies:/media/movies
+      - /path/to/your/tv:/media/tv
+      - /path/to/your/music:/media/music
+      - /path/to/your/photos:/media/photos
+
+    # Environment variables (optional customization)
+    environment:
+      - TZ=America/New_York  # Set your timezone
+      - JELLYFIN_PublishedServerUrl=http://your-nas-ip:8096  # Optional: Set your server URL
+
+    # Resource limits (adjust based on your NAS capabilities)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+
+    # Optional: Hardware acceleration for transcoding
+    # Uncomment the appropriate section based on your hardware
+
+    # Intel Quick Sync (iGPU)
+    # devices:
+    #   - /dev/dri:/dev/dri
+
+    # NVIDIA GPU
+    # runtime: nvidia
+    # environment:
+    #   - NVIDIA_VISIBLE_DEVICES=all
+    #   - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+
+    # AMD GPU
+    # devices:
+    #   - /dev/dri:/dev/dri
+    #   - /dev/kfd:/dev/kfd
+    # group_add:
+    #   - video
+    #   - render

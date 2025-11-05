@@ -1,11 +1,61 @@
+# Git and Docker files
 .git
+.gitignore
+.gitattributes
 .dockerignore
 Dockerfile
-Dockerfile.arm
-Dockerfile.arm64
+Dockerfile.*
+docker-compose.yml
+
+# Documentation
 CONTRIBUTORS.md
 README.md
+*.md
+docs/
+
+# Deployment artifacts
 deployment/*/dist
 deployment/*/pkg-dist
 deployment/collect-dist/
 ci/
+
+# Build outputs
+**/bin/
+**/obj/
+**/publish/
+**/out/
+**/.vs/
+**/.vscode/
+**/.idea/
+
+# Test projects
+tests/
+**/*Tests/
+**/*.Tests/
+
+# User data directories (for local development)
+config/
+cache/
+data/
+log/
+logs/
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Azure DevOps
+azure-pipelines.yml
+.azure/
