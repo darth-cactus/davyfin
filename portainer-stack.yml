@@ -2,11 +2,9 @@ version: '3.8'
 
 services:
   davyfin:
-    # Pre-built image - update this to your registry location
-    # Options:
-    # - Docker Hub: yourusername/davyfin:latest
-    # - GitHub Container Registry: ghcr.io/yourusername/davyfin:latest
-    # - Private Registry: registry.example.com/davyfin:latest
+    # Pre-built image from GitHub Container Registry
+    # This image is automatically built by GitHub Actions
+    # See .github/workflows/docker-build-push.yml for details
     image: ghcr.io/darth-cactus/davyfin:latest
 
     container_name: davyfin
