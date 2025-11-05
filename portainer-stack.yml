@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  davyfin:
+    # Pre-built image - update this to your registry location
+    # Options:
+    # - Docker Hub: yourusername/davyfin:latest
+    # - GitHub Container Registry: ghcr.io/yourusername/davyfin:latest
+    # - Private Registry: registry.example.com/davyfin:latest
+    image: ghcr.io/darth-cactus/davyfin:latest
+
+    container_name: davyfin
+    restart: unless-stopped
+
+    # Port mappings
+    ports:
+      - "8096:8096"     # HTTP web UI
+      - "8920:8920"     # HTTPS web UI (optional)
+      - "7359:7359/udp" # Service discovery
+      - "1900:1900/udp" # DLNA discovery
+
+    # Volume mappings - UPDATE THESE PATHS IN PORTAINER
+    volumes:
+      # Configuration and database
+      - davyfin-config:/config
+      # Cache directory for images
+      - davyfin-cache:/cache
+      # Media library - CHANGE THESE TO YOUR ACTUAL PATHS
+      - /mnt/user/movies:/media/movies
+      - /mnt/user/tv:/media/tv
+      - /mnt/user/music:/media/music
+      - /mnt/user/photos:/media/photos
+
+    # Environment variables - EDIT IN PORTAINER
+    environment:
+      - TZ=America/New_York
+      - JELLYFIN_PublishedServerUrl=http://192.168.1.100:8096
+
+    # Optional: Hardware acceleration for transcoding
+    # Uncomment in Portainer editor based on your hardware
+
+    # Intel Quick Sync (iGPU)
+    # devices:
+    #   - /dev/dri:/dev/dri
+
+    # NVIDIA GPU (requires nvidia-docker runtime)
+    # runtime: nvidia
+    # environment:
+    #   - NVIDIA_VISIBLE_DEVICES=all
+    #   - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+
+    # AMD GPU
+    # devices:
+    #   - /dev/dri:/dev/dri
+    #   - /dev/kfd:/dev/kfd
+    # group_add:
+    #   - video
+    #   - render
+
+# Named volumes (managed by Docker)
+volumes:
+  davyfin-config:
+  davyfin-cache:
